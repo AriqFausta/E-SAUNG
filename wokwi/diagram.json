@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "Saung Smart Monitoring",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc1",
+      "top": -110,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_saung",
+      "top": 40,
+      "left": 210,
+      "attrs": { "color": "yellow", "label": "Relay Saung (Pin 18)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_saung",
+      "top": 95,
+      "left": 185,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_pendopo",
+      "top": 130,
+      "left": 210,
+      "attrs": { "color": "green", "label": "Relay Pendopo (Pin 19)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pendopo",
+      "top": 185,
+      "left": 185,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_beban",
+      "top": 120,
+      "left": -130,
+      "attrs": { "label": "Simulasi Beban (Arus)" }
+    }
+  ],
+  "connections": [
+    [ "rtc1:VCC", "esp:5V", "red", [ "h-30" ] ],
+    [ "rtc1:GND", "esp:GND.2", "black", [ "h-20" ] ],
+    [ "rtc1:SDA", "esp:21", "blue", [ "h-40" ] ],
+    [ "rtc1:SCL", "esp:22", "purple", [ "h-50" ] ],
+
+    [ "esp:3V3", "led_saung:A", "red", [ "h20" ] ],
+    [ "led_saung:C", "r_saung:1", "yellow", [ "v10" ] ],
+    [ "r_saung:2", "esp:18", "yellow", [ "h-20" ] ],
+
+    [ "esp:3V3", "led_pendopo:A", "red", [ "h20" ] ],
+    [ "led_pendopo:C", "r_pendopo:1", "green", [ "v10" ] ],
+    [ "r_pendopo:2", "esp:19", "green", [ "h-20" ] ],
+
+    [ "pot_beban:VCC", "esp:3V3", "red", [ "v-40", "h40" ] ],
+    [ "pot_beban:GND", "esp:GND.1", "black", [ "v20", "h40" ] ],
+    [ "pot_beban:SIG", "esp:34", "orange", [ "h40", "v-30" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,9 @@
+[wokwi]
+version = 1
+firmware = "build/sketch.ino.bin"
+elf = "build/sketch.ino.elf"
+
+# Forward port 80 ESP32 di Wokwi ke localhost:8180 di PC
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"
